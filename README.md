@@ -19,4 +19,4 @@ I'm currently the Electronics Control Team Lead at [C ONE Studio](https://github
 
 Feel free to connect with me if you share similar interests or want to collaborate on projects!
 
-![GitHub Card](https://githubcard.com/starwey604.svg)
+![MoonFeather · GitHub Stats](./profile/adventure.svg)

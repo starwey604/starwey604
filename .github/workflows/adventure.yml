@@ -1,0 +1,26 @@
+name: Refresh Adventure
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: adventure
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh GitHubCard stats and contribution calendar
+        run: python3 profile/refresh_adventure.py
+      - name: Commit the card only if it changed
+        run: |
+          git add -- profile/adventure.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh Adventure contributions"
+          git push
