@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Refresh GitHubCard stats and contribution calendar
         run: python3 profile/refresh_adventure.py
       - name: Commit the card only if it changed
